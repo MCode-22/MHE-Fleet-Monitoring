@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MHE Fleet Monitoring System</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- TOP NAVBAR -->
+    <nav class="navbar navbar-dark bg-primary shadow-sm">
+        <div class="container-fluid">
+
+            <span class="navbar-brand">
+                <i class="bi bi-truck"></i>
+                MHE Fleet Monitoring System
+            </span>
+
+            <span class="text-white">
+                Robinsons Supermarket DC Calamba
+            </span>
+
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+
+        <div class="row">
+
+            <!-- SIDEBAR -->
+            <div class="col-md-2 sidebar p-0">
+
+                <div class="list-group rounded-0">
+
+                    <a href="#" class="list-group-item list-group-item-action nav-link-page active" data-page="dashboard">
+                        <i class="bi bi-speedometer2"></i>
+                        Dashboard
+                    </a>
+
+                    <a href="#" class="list-group-item list-group-item-action nav-link-page" data-page="daily">
+                        <i class="bi bi-truck"></i>
+                        Daily Monitoring
+                        <span class="badge rounded-pill text-bg-danger ms-1 d-none" id="dailyBadge">0</span>
+                    </a>
+
+                    <a href="#" class="list-group-item list-group-item-action nav-link-page" data-page="master">
+                        <i class="bi bi-list-check"></i>
+                        Equipment Master
+                    </a>
+
+                    <a href="#" class="list-group-item list-group-item-action nav-link-page" data-page="reports">
+                        <i class="bi bi-graph-up"></i>
+                        Reports
+                    </a>
+
+                    <a href="#" class="list-group-item list-group-item-action nav-link-page" data-page="history">
+                        <i class="bi bi-clock-history"></i>
+                        Equipment History
+                    </a>
+
+                    <a href="#" class="list-group-item list-group-item-action nav-link-page" data-page="settings">
+                        <i class="bi bi-gear"></i>
+                        Settings
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- MAIN CONTENT -->
+            <div class="col-md-10 p-4">
+
+                <!-- ======================================= -->
+                <!-- PAGE: DASHBOARD -->
+                <!-- ======================================= -->
+                <div class="page active" id="page-dashboard">
+
+                    <h2 class="mb-4">Dashboard</h2>
+
+                    <!-- WAREHOUSE / MHE HERO BANNER -->
+                    <div class="card shadow-sm mb-4 hero-banner-card">
+                        <svg viewBox="0 0 1000 260" xmlns="http://www.w3.org/2000/svg" class="hero-banner-svg" preserveAspectRatio="xMidYMax slice">
+
+                            <!-- SKY -->
+                            <defs>
+                                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0" stop-color="#eaf6ff"/>
+                                    <stop offset="1" stop-color="#cfe8fb"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="0" y="0" width="1000" height="260" fill="url(#sky)"/>
+
+                            <!-- GROUND -->
+                            <rect x="0" y="228" width="1000" height="32" fill="#b7cede"/>
+                            <rect x="0" y="228" width="1000" height="4" fill="#9fb9cc"/>
+
+                            <!-- WAREHOUSE BUILDING -->
+                            <g>
+                                <rect x="760" y="60" width="220" height="168" fill="#5b8db8"/>
+                                <polygon points="750,60 990,60 970,35 770,35" fill="#3f6f96"/>
+                                <rect x="792" y="150" width="80" height="78" rx="3" fill="#274a66"/>
+                                <line x1="812" y1="150" x2="812" y2="228" stroke="#3f6f96" stroke-width="2"/>
+                                <line x1="832" y1="150" x2="832" y2="228" stroke="#3f6f96" stroke-width="2"/>
+                                <line x1="852" y1="150" x2="852" y2="228" stroke="#3f6f96" stroke-width="2"/>
+                                <rect x="900" y="90" width="26" height="26" fill="#eaf6ff" opacity="0.85"/>
+                                <rect x="940" y="90" width="26" height="26" fill="#eaf6ff" opacity="0.85"/>
+                                <rect x="900" y="130" width="26" height="26" fill="#eaf6ff" opacity="0.85"/>
+                                <rect x="940" y="130" width="26" height="26" fill="#eaf6ff" opacity="0.85"/>
+                            </g>
+
+                            <!-- PALLET RACKING -->
+                            <g>
+                                <rect x="600" y="95" width="6" height="133" fill="#7ea9c9"/>
+                                <rect x="720" y="95" width="6" height="133" fill="#7ea9c9"/>
+                                <rect x="600" y="95" width="126" height="6" fill="#7ea9c9"/>
+                                <rect x="600" y="160" width="126" height="6" fill="#7ea9c9"/>
+                                <rect x="612" y="105" width="40" height="30" fill="#d9b077" stroke="#a9814f" stroke-width="2"/>
+                                <rect x="662" y="105" width="40" height="30" fill="#c9a875" stroke="#a9814f" stroke-width="2"/>
+                                <rect x="612" y="168" width="40" height="30" fill="#c9a875" stroke="#a9814f" stroke-width="2"/>
+                                <rect x="662" y="168" width="40" height="30" fill="#d9b077" stroke="#a9814f" stroke-width="2"/>
+                            </g>
+
+                            <!-- SHADOWS -->
+                            <ellipse cx="95" cy="230" rx="70" ry="8" fill="#9fb9cc" opacity="0.6"/>
+                            <ellipse cx="300" cy="230" rx="65" ry="8" fill="#9fb9cc" opacity="0.6"/>
+                            <ellipse cx="495" cy="230" rx="85" ry="8" fill="#9fb9cc" opacity="0.6"/>
+
+                            <!-- POWER PALLET TRUCK -->
+                            <g>
+                                <rect x="40" y="196" width="110" height="26" rx="4" fill="#f2a541"/>
+                                <rect x="150" y="204" width="55" height="8" fill="#5a5f66"/>
+                                <rect x="150" y="182" width="55" height="8" fill="#5a5f66"/>
+                                <rect x="196" y="176" width="34" height="26" fill="#d9b077" stroke="#a9814f" stroke-width="2"/>
+                                <rect x="20" y="150" width="10" height="70" rx="3" fill="#3a3f45"/>
+                                <rect x="16" y="144" width="26" height="12" rx="2" fill="#3a3f45"/>
+                                <circle cx="60" cy="222" r="12" fill="#2c2f33"/>
+                                <circle cx="130" cy="222" r="12" fill="#2c2f33"/>
+                            </g>
+
+                            <!-- REACH TRUCK -->
+                            <g>
+                                <rect x="245" y="176" width="80" height="46" rx="6" fill="#2f7bc4"/>
+                                <rect x="255" y="150" width="18" height="30" fill="#274a66"/>
+                                <rect x="248" y="60" width="8" height="140" fill="#8c98a4"/>
+                                <rect x="272" y="60" width="8" height="140" fill="#8c98a4"/>
+                                <rect x="248" y="128" width="32" height="6" fill="#5a5f66"/>
+                                <rect x="280" y="122" width="50" height="8" fill="#c0392b"/>
+                                <rect x="280" y="140" width="50" height="8" fill="#c0392b"/>
+                                <rect x="330" y="108" width="34" height="34" fill="#d9b077" stroke="#a9814f" stroke-width="2"/>
+                                <circle cx="262" cy="222" r="14" fill="#2c2f33"/>
+                                <circle cx="308" cy="222" r="14" fill="#2c2f33"/>
+                            </g>
+
+                            <!-- COUNTERBALANCE FORKLIFT -->
+                            <g>
+                                <rect x="430" y="150" width="30" height="40" fill="#2c4f6e"/>
+                                <rect x="420" y="180" width="120" height="42" rx="6" fill="#f2a541"/>
+                                <rect x="435" y="140" width="60" height="14" fill="#2c4f6e"/>
+                                <rect x="452" y="60" width="8" height="130" fill="#8c98a4"/>
+                                <rect x="472" y="60" width="8" height="130" fill="#8c98a4"/>
+                                <rect x="480" y="150" width="55" height="8" fill="#c0392b"/>
+                                <rect x="480" y="168" width="55" height="8" fill="#c0392b"/>
+                                <rect x="535" y="136" width="38" height="38" fill="#c9a875" stroke="#a9814f" stroke-width="2"/>
+                                <circle cx="448" cy="222" r="17" fill="#2c2f33"/>
+                                <circle cx="510" cy="222" r="17" fill="#2c2f33"/>
+                            </g>
+
+                        </svg>
+                        <div class="hero-banner-caption">
+                            <i class="bi bi-truck"></i>
+                            Reach Truck &nbsp;|&nbsp; Counter Balance &nbsp;|&nbsp; Power Pallet &nbsp;|&nbsp; Warehouse Operations
+                        </div>
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-4 mb-3">
+                            <div class="card shadow-sm">
+                                <div class="card-body text-center">
+                                    <h6>Total Equipment</h6>
+                                    <h2 id="countTotal">0</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <div class="card shadow-sm">
+                                <div class="card-body text-center">
+                                    <h6>Operational</h6>
+                                    <h2 class="text-success" id="countOperational">0</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <div class="card shadow-sm">
+                                <div class="card-body text-center">
+                                    <h6>Not Operational</h6>
+                                    <h2 class="text-danger" id="countNotOperational">0</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="card shadow-sm mt-3">
+                        <div class="card-header bg-danger text-white">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            Units Needing Attention
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Unit ID</th>
+                                            <th>Equipment Name</th>
+                                            <th>Status</th>
+                                            <th>Date/Time Down</th>
+                                            <th>Downtime (ongoing)</th>
+                                            <th>Reason</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="attentionTable"></tbody>
+                                </table>
+                            </div>
+                            <div id="noAttention" class="text-center text-muted py-3 d-none">
+                                <i class="bi bi-check-circle text-success"></i>
+                                All units are operational. Good job!
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ======================================= -->
+                <!-- PAGE: DAILY MONITORING -->
+                <!-- ======================================= -->
+                <div class="page" id="page-daily">
+
+                    <h2 class="mb-4">Daily Monitoring</h2>
+
+                    <div class="card shadow-sm">
+
+                        <div class="card-header bg-primary text-white">
+                            Today's Monitoring
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="row mb-3 g-2">
+
+                                <div class="col-md-4">
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                        <input type="text" id="searchInput" class="form-control"
+                                            placeholder="Search Unit ID or Name...">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <select id="filterStatus" class="form-select">
+                                        <option value="">All Status</option>
+                                        <option value="Operational">Operational</option>
+                                        <option value="Not Operational">Not Operational</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <select id="filterType" class="form-select">
+                                        <option value="">All Equipment Type</option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Unit ID</th>
+                                            <th>Equipment Name</th>
+                                            <th>Equipment Type</th>
+                                            <th>Status</th>
+                                            <th>Date/Time Down</th>
+                                            <th>Date/Time Repaired</th>
+                                            <th>Problem</th>
+                                            <th>Action Taken</th>
+                                            <th class="text-center">Edit</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="equipmentTable"></tbody>
+                                </table>
+                            </div>
+
+                            <div id="noResults" class="text-center text-muted py-3 d-none">
+                                No matching equipment found.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ======================================= -->
+                <!-- PAGE: EQUIPMENT MASTER -->
+                <!-- ======================================= -->
+                <div class="page" id="page-master">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="mb-0">Equipment Master</h2>
+                        <button class="btn btn-primary btn-sm" id="addEquipmentBtn">
+                            <i class="bi bi-plus-lg"></i>
+                            Add Equipment
+                        </button>
+                    </div>
+
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-primary text-white">
+                            Master List
+                        </div>
+                        <div class="card-body">
+
+                            <div class="row mb-3 g-2">
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                        <input type="text" id="masterSearchInput" class="form-control"
+                                            placeholder="Search Unit ID or Name...">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Unit ID</th>
+                                            <th>Equipment Name</th>
+                                            <th>Equipment Type</th>
+                                            <th>Current Status</th>
+                                            <th class="text-center">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="masterTable"></tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ======================================= -->
+                <!-- PAGE: REPORTS (WEEKLY REPORT) -->
+                <!-- ======================================= -->
+                <div class="page" id="page-reports">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="mb-0">Weekly Report</h2>
+                        <button class="btn btn-outline-success btn-sm" id="exportWeeklyCsvBtn">
+                            <i class="bi bi-file-earmark-spreadsheet"></i>
+                            Export CSV
+                        </button>
+                    </div>
+
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <span id="weekRangeLabel" class="fw-bold">Week of ...</span>
+                            <div class="d-flex align-items-center gap-1">
+                                <input type="date" id="weekJumpInput" class="form-control form-control-sm" style="width: auto;">
+                                <button class="btn btn-sm btn-light" id="prevWeekBtn">
+                                    <i class="bi bi-chevron-left"></i> Prev
+                                </button>
+                                <button class="btn btn-sm btn-light" id="thisWeekBtn">This Week</button>
+                                <button class="btn btn-sm btn-light" id="nextWeekBtn">
+                                    Next <i class="bi bi-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Unit ID</th>
+                                            <th>Equipment Name</th>
+                                            <th>Date/Time Down</th>
+                                            <th>Reason</th>
+                                            <th>Status</th>
+                                            <th>Downtime</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="weeklyReportTable"></tbody>
+                                </table>
+                            </div>
+
+                            <div id="noWeeklyData" class="text-center text-muted py-3 d-none">
+                                No units had problems this week.
+                            </div>
+
+                            <div class="mt-2 fw-bold" id="weeklySummary"></div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ======================================= -->
+                <!-- PAGE: EQUIPMENT HISTORY -->
+                <!-- ======================================= -->
+                <div class="page" id="page-history">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="mb-0">Equipment History</h2>
+                        <button class="btn btn-outline-danger btn-sm" id="clearHistoryBtn">
+                            <i class="bi bi-trash"></i>
+                            Clear History
+                        </button>
+                    </div>
+
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-primary text-white">
+                            Change Log
+                        </div>
+                        <div class="card-body">
+
+                            <div class="row mb-3 g-2">
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                        <input type="text" id="historySearchInput" class="form-control"
+                                            placeholder="Search Unit ID or Name...">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Date/Time Logged</th>
+                                            <th>Unit ID</th>
+                                            <th>Equipment Name</th>
+                                            <th>Status Change</th>
+                                            <th>Problem</th>
+                                            <th>Action Taken</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="historyTable"></tbody>
+                                </table>
+                            </div>
+
+                            <div id="noHistory" class="text-center text-muted py-3 d-none">
+                                No history recorded yet.
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ======================================= -->
+                <!-- PAGE: SETTINGS -->
+                <!-- ======================================= -->
+                <div class="page" id="page-settings">
+
+                    <h2 class="mb-4">Settings</h2>
+
+                    <div class="card shadow-sm mb-3">
+                        <div class="card-header bg-secondary text-white">Data Backup</div>
+                        <div class="card-body">
+                            <p class="text-muted">Save a backup file of all equipment data, downtime records, and history, or restore from a previous backup.</p>
+                            <button class="btn btn-outline-primary me-2" id="exportBackupBtn">
+                                <i class="bi bi-download"></i>
+                                Export Backup (JSON)
+                            </button>
+                            <button class="btn btn-outline-secondary" id="importBackupBtn">
+                                <i class="bi bi-upload"></i>
+                                Import Backup (JSON)
+                            </button>
+                            <input type="file" id="importFileInput" accept=".json" class="d-none">
+                        </div>
+                    </div>
+
+                    <div class="card shadow-sm border-danger">
+                        <div class="card-header bg-danger text-white">Danger Zone</div>
+                        <div class="card-body">
+                            <p class="text-muted">Restore the original master equipment list. This erases all status, date, problem, and action updates.</p>
+                            <button class="btn btn-danger" id="resetDataBtn">
+                                <i class="bi bi-arrow-counterclockwise"></i>
+                                Reset All Data
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- EDIT STATUS MODAL (Daily Monitoring) -->
+    <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Unit: <span id="modalUnitId"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="editId">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Status</label>
+                        <select id="editStatus" class="form-select">
+                            <option value="Operational">Operational</option>
+                            <option value="Not Operational">Not Operational</option>
+                        </select>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Date/Time Down</label>
+                            <input type="datetime-local" id="editDateDown" class="form-control">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Date/Time Repaired</label>
+                            <input type="datetime-local" id="editDateRepaired" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Problem / Reason</label>
+                        <textarea id="editProblem" class="form-control" rows="2" placeholder="Describe the problem..."></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Action Taken</label>
+                        <textarea id="editAction" class="form-control" rows="2" placeholder="Describe the action taken..."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="saveEditBtn">
+                        <i class="bi bi-save"></i>
+                        Save
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD/EDIT MASTER EQUIPMENT MODAL -->
+    <div class="modal fade" id="masterModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="masterModalTitle">Add Equipment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="masterEditMode" value="add">
+                    <input type="hidden" id="masterOriginalId">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Unit ID</label>
+                        <input type="text" id="masterId" class="form-control" placeholder="e.g. RT-015">
+                        <div class="form-text">Must be unique. Cannot be changed after creation.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Equipment Name</label>
+                        <input type="text" id="masterName" class="form-control" placeholder="e.g. Reach Truck 15">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Equipment Type</label>
+                        <input type="text" id="masterType" class="form-control" list="typeSuggestions" placeholder="e.g. Reach Truck">
+                        <datalist id="typeSuggestions"></datalist>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="saveMasterBtn">
+                        <i class="bi bi-save"></i>
+                        Save
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast for save confirmation -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="saveToast" class="toast align-items-center text-bg-success border-0" role="alert">
+            <div class="d-flex">
+                <div class="toast-body" id="saveToastMsg">
+                    <i class="bi bi-check-circle"></i>
+                    Saved successfully!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

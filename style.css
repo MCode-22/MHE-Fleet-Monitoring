@@ -1,0 +1,158 @@
+:root {
+    --brand-blue: #2f7bc4;
+    --brand-blue-dark: #1f5a91;
+    --brand-blue-darker: #163f66;
+    --brand-blue-light: #eaf6ff;
+}
+
+body {
+    background: linear-gradient(180deg, #eaf6ff 0%, #dceefc 100%);
+    background-attachment: fixed;
+}
+
+.sidebar {
+    min-height: 100vh;
+    background: var(--brand-blue-darker);
+}
+
+.sidebar .list-group-item {
+    background: var(--brand-blue-darker);
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.sidebar .list-group-item:hover {
+    background: var(--brand-blue);
+    color: white;
+}
+
+.sidebar .list-group-item.active {
+    background: var(--brand-blue);
+    color: white;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+.card-header {
+    font-weight: bold;
+}
+
+/* Recolor Bootstrap's primary accents to the light-blue brand palette */
+.navbar.bg-primary,
+.card-header.bg-primary,
+.bg-primary {
+    background-color: var(--brand-blue) !important;
+}
+
+.btn-primary {
+    background-color: var(--brand-blue);
+    border-color: var(--brand-blue);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--brand-blue-dark);
+    border-color: var(--brand-blue-dark);
+}
+
+.btn-outline-primary {
+    color: var(--brand-blue);
+    border-color: var(--brand-blue);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--brand-blue);
+    border-color: var(--brand-blue);
+}
+
+/* Hero banner (warehouse / MHE illustration) */
+.hero-banner-card {
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.hero-banner-svg {
+    width: 100%;
+    height: 180px;
+    display: block;
+}
+
+.hero-banner-caption {
+    background: var(--brand-blue-darker);
+    color: #eaf6ff;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    padding: 8px 16px;
+    text-align: center;
+}
+
+.hero-banner-caption i {
+    margin-right: 6px;
+}
+
+table {
+    font-size: 14px;
+}
+
+/* Page switching */
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn 0.2s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Status badges */
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-Operational {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.status-Not-Operational {
+    background: #f8d7da;
+    color: #842029;
+}
+
+.edit-btn,
+.delete-btn {
+    white-space: nowrap;
+}
+
+.problem-cell,
+.action-cell {
+    max-width: 200px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.downtime-badge {
+    font-weight: 600;
+    color: #842029;
+}
+
+#noResults,
+#noHistory,
+#noAttention,
+#noWeeklyData {
+    font-style: italic;
+}
